@@ -1,10 +1,16 @@
 # Harvest Crate Estimator
 
-An offline-first Flutter app that helps farmers estimate how many crates are needed for a planned harvest. Enter the expected produce weight and crate capacity in kilograms, and the app rounds the result up with ceiling division so you never run short of crates (for example, `127 kg` ÷ `25 kg/crate` = **6 crates**).
+The Harvest Crate Estimator helps farmers plan how many crates to prepare for a harvest. Enter the expected produce weight and crate capacity in kilograms, and the app rounds up partial crates so you never run short (for example, `127 kg` ÷ `25 kg/crate` = **6 crates**).
 
-Built with Material 3 (warm green palette `#3B7548`), responsive for mobile and web, with local offline storage and no account or network required.
+This repository includes a deployable Google Apps Script web app built with HTML, CSS, and JavaScript, as well as an offline-first Flutter app for Android and web.
 
-## Features
+## Google Apps Script Web App
+
+The Apps Script version provides a responsive dashboard, produce-aware calculator, editable Google Sheets history, reports with search and date filters, CSV export, and settings. The first request creates the Sheets database and its headers. Each deployment shares its database with the users granted access; see [Google-Apps-Script/README.md](Google-Apps-Script/README.md) for deployment and access guidance.
+
+## Flutter App
+
+## Flutter App Features
 
 - **Estimator**: Enter expected produce weight and crate capacity in kg with validation for empty, non-positive, non-finite, and overflowing values. Displays the rounded-up crate count clearly after tapping **Calculate**.
 - **History**: Automatically saves every calculation locally using `SharedPreferences` (newest first). View saved estimates offline, delete individual entries, and retry cleanly if stored data cannot be loaded.
@@ -55,6 +61,7 @@ Built with Material 3 (warm green palette `#3B7548`), responsive for mobile and 
 │   ├── web/                         # Web platform project
 │   ├── pubspec.yaml
 │   └── README.md                    # App-level quick notes
+├── Google-Apps-Script/              # Deployable Apps Script web app (Code.gs + Index.html)
 ├── assets/
 │   └── screenshots/                 # Documentation screenshots
 ├── apk/                             # Target folder for built release APKs (generated)
