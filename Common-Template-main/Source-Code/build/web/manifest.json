@@ -1,0 +1,35 @@
+{
+    "name": "Harvest Crate Estimator",
+    "short_name": "Harvest Crate",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F7F8F3",
+    "theme_color": "#3B7548",
+    "description": "Estimate how many crates you need for harvest day.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
