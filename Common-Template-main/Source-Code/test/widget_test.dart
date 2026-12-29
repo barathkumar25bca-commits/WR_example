@@ -23,6 +23,43 @@ void main() {
     expect(find.text('Settings'), findsOneWidget);
   });
 
+  testWidgets('all sections remain usable on a narrow mobile screen', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const HarvestCrateEstimatorApp());
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Calculate'));
+    await tester.enterText(find.byKey(const Key('produce-weight')), '127');
+    await tester.enterText(find.byKey(const Key('crate-capacity')), '25');
+    await tester.tap(find.text('Calculate'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('crates required'));
+    expect(find.text('6'), findsOneWidget);
+
+    await tester.tap(find.text('History'));
+    await tester.pumpAndSettle();
+    expect(find.text('6 crates'), findsOneWidget);
+    await tester.tap(find.byTooltip('Delete estimate'));
+    await tester.pumpAndSettle();
+    expect(find.text('No estimates yet'), findsOneWidget);
+
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('System'), findsOneWidget);
+    expect(find.text('Light'), findsOneWidget);
+    expect(find.text('Dark'), findsOneWidget);
+    await tester.tap(find.text('Dark'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('bottom navigation switches sections', (tester) async {
     await tester.pumpWidget(const HarvestCrateEstimatorApp());
     await tester.tap(find.text('History'));
