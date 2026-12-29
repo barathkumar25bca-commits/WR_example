@@ -49,6 +49,10 @@ class CalculationHistoryStore {
     await _write(history.where((entry) => entry.id != id).toList());
   }
 
+  Future<void> clear() async {
+    await _write([]);
+  }
+
   Future<void> _write(List<HarvestCalculation> history) async {
     final saved = await _preferences.setString(
       _storageKey,

@@ -17,6 +17,7 @@ void main() {
   test('saves and reloads an estimate from local preferences', () async {
     final calculation = HarvestCalculation(
       id: 'estimate-1',
+      produce: 'Tomato',
       produceWeightKg: 127,
       crateCapacityKg: 25,
       requiredCrates: 6,
@@ -28,8 +29,21 @@ void main() {
     final loaded = await store.load();
     expect(loaded, hasLength(1));
     expect(loaded.single.id, calculation.id);
+    expect(loaded.single.produce, calculation.produce);
     expect(loaded.single.produceWeightKg, calculation.produceWeightKg);
     expect(loaded.single.requiredCrates, calculation.requiredCrates);
+  });
+
+  test('loads older estimates without a produce field', () {
+    final calculation = HarvestCalculation.fromJson({
+      'id': 'legacy-estimate',
+      'produceWeightKg': 127,
+      'crateCapacityKg': 25,
+      'requiredCrates': 6,
+      'calculatedAt': '2026-12-28T00:00:00.000Z',
+    });
+
+    expect(calculation.produce, 'Produce');
   });
 
   test('keeps new estimates first and deletes selected estimates', () async {
@@ -65,4 +79,20 @@ void main() {
       expect(store.load(), throwsFormatException);
     },
   );
+
+  test('clears all saved estimates', () async {
+    await store.save(
+      HarvestCalculation(
+        id: 'estimate-1',
+        produceWeightKg: 127,
+        crateCapacityKg: 25,
+        requiredCrates: 6,
+        calculatedAt: DateTime.utc(2026, 12, 28),
+      ),
+    );
+
+    await store.clear();
+
+    expect(await store.load(), isEmpty);
+  });
 }
