@@ -1,4 +1,4 @@
-package com.example.harvest_crate_estimator
+package com.example.recycling_symbol_decoder
 
 import io.flutter.embedding.android.FlutterActivity
 

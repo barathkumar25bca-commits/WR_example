@@ -2,26 +2,20 @@
 
 The Harvest Crate Estimator helps farmers plan how many crates to prepare for a harvest. Enter the expected produce weight and crate capacity in kilograms, and the app rounds up partial crates so you never run short (for example, `127 kg` ÷ `25 kg/crate` = **6 crates**).
 
-This repository includes a deployable Google Apps Script web app built with HTML, CSS, and JavaScript, as well as an offline-first Flutter app for Android and web.
+This repository includes a deployable harvest-planning Google Apps Script web app and an offline-first Flutter Recycling Symbol Decoder for Android and web.
 
 ## Google Apps Script Web App
 
 The Apps Script version provides a responsive dashboard, produce-aware calculator, editable Google Sheets history, reports with search and date filters, CSV export, and settings. The first request creates the Sheets database and its headers. Each deployment shares its database with the users granted access; see [Google-Apps-Script/README.md](Google-Apps-Script/README.md) for deployment and access guidance.
 
-## Flutter App
+## Flutter Recycling Symbol Decoder
 
-## Flutter App Features
-
-- **Estimator**: Enter expected produce weight and crate capacity in kg with validation for empty, non-positive, non-finite, and overflowing values. Displays the rounded-up crate count clearly after tapping **Calculate**.
-- **History**: Automatically saves every calculation locally using `SharedPreferences` (newest first). View saved estimates offline, delete individual entries, and retry cleanly if stored data cannot be loaded.
-- **Settings**: Switch between **System**, **Light**, and **Dark** themes with the preference persisted locally on the device. Surfaces read/write errors if preference storage fails.
-- **Responsive Shell**: Bottom `NavigationBar` switching between Estimator, History, and Settings inside a centered layout (`maxWidth: 560`).
-
-## Screenshots
-
-| App Shell | Estimator Result | History | Settings (Dark) | Final Estimator |
-| :---: | :---: | :---: | :---: | :---: |
-| ![App shell](assets/screenshots/01-dashboard.png) | ![Estimator result](assets/screenshots/02-estimator-result.png) | ![Saved history](assets/screenshots/03-history.png) | ![Dark settings](assets/screenshots/04-settings-dark.png) | ![Final estimator](assets/screenshots/05-final-estimator.png) |
+- **Lookup**: Search by code, material, or common item; filter by material category or symbol-arrow style; open plastic codes 1–7 with the quick number pad.
+- **Local catalog**: Plastic resin codes 1–7, paper PAP 20–22, metal ALU 41 and FE 40, glass GL 70–72, and special e-waste/battery symbols.
+- **Saved**: Bookmark symbols and attach short personal notes. Saved items, recent lookups, and dark mode persist with `SharedPreferences`.
+- **Guide**: Expandable recycling FAQs and a five-question quiz with immediate feedback.
+- **Details**: Disposal checklist, item examples, status guidance, decomposition context, copyable disposal summary, and Google Maps drop-off searches for special items.
+- **Responsive and accessible**: Adaptive two-to-four-column symbol grid, Material 3 light/dark themes, and screen-reader labels for custom symbol marks.
 
 ## Tech Stack
 
@@ -31,6 +25,7 @@ The Apps Script version provides a responsive dashboard, produce-aware calculato
 - **Dependencies**:
   - `material_ui: ^1.1.0`
   - `shared_preferences: ^2.5.6`
+  - `url_launcher: ^6.3.2`
 - **Dev Dependencies**:
   - `flutter_test`
   - `flutter_lints: ^6.0.0`
@@ -45,18 +40,14 @@ The Apps Script version provides a responsive dashboard, produce-aware calculato
 │   │   ├── app.dart                 # MaterialApp, theme persistence, navigation & pages
 │   │   └── core/
 │   │       ├── models/
-│   │       │   └── harvest_calculation.dart
-│   │       ├── services/
-│   │       │   └── calculation_history_store.dart
-│   │       ├── theme/
-│   │       │   └── app_theme.dart
+│   │       │   ├── recycling_catalog.dart
+│   │       │   └── recycling_symbol.dart
 │   │       └── utils/
-│   │           └── crate_calculator.dart
+│   │           └── recycling_search.dart
 │   ├── test/
 │   │   ├── widget_test.dart
 │   │   └── core/
-│   │       ├── services/calculation_history_store_test.dart
-│   │       └── utils/crate_calculator_test.dart
+│   │       └── utils/recycling_search_test.dart
 │   ├── android/                     # Android platform project
 │   ├── web/                         # Web platform project
 │   ├── pubspec.yaml
@@ -106,10 +97,8 @@ flutter analyze
 flutter test
 ```
 
-Tests cover:
-- Crate calculation rounding (`127 / 25 = 6`), exact multiples (`125 / 25 = 5`), small partial loads (`2 / 25 = 1`), invalid input rejection, and overflow handling.
-- Local history persistence (save/reload, newest-first ordering, delete, and malformed JSON reporting).
-- Widget flows for the estimator, navigation, history, and theme settings.
+Tests cover material/code/item search, combined category and symbol-style filters,
+the quick keypad, bookmark/note persistence, detail navigation, and quiz feedback.
 
 ## Build
 
@@ -125,7 +114,7 @@ flutter build web
 ```powershell
 cd Source-Code
 flutter build apk --release
-Copy-Item .\build\app\outputs\flutter-apk\app-release.apk ..\apk\harvest_crate_estimator-1.0.0.apk
+Copy-Item .\build\app\outputs\flutter-apk\app-release.apk ..\apk\recycling_symbol_decoder-1.0.0.apk
 ```
 
 See [apk/README.md](apk/README.md) for installation and signing notes. No prebuilt APK is committed in `apk/` yet because the Android SDK was not installed in the build environment.
@@ -136,8 +125,10 @@ The app stores data locally via `SharedPreferences`:
 
 | Key | Format | Purpose |
 | --- | --- | --- |
-| `harvest_calculation_history` | JSON array of `HarvestCalculation` | Saved estimates (`id`, `produceWeightKg`, `crateCapacityKg`, `requiredCrates`, `calculatedAt`) |
-| `harvest_theme_mode` | `ThemeMode.name` (`system` / `light` / `dark`) | Persisted appearance setting |
+| `recycling_bookmarks` | String list of symbol IDs | Saved recycling symbols |
+| `recycling_notes` | JSON object keyed by symbol ID | Personal notes for saved symbols |
+| `recycling_recent` | String list of symbol IDs | Last five recently viewed symbols |
+| `recycling_dark_mode` | Boolean | Persisted appearance setting |
 
 ## Documentation & Commit Workflow
 

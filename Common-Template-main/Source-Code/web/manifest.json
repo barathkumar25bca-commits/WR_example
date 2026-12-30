@@ -1,14 +1,20 @@
 {
-    "name": "Harvest Crate Estimator",
-    "short_name": "Harvest Crate",
+    "name": "Recycling Symbol Decoder",
+    "short_name": "Recycling Decoder",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F7F8F3",
     "theme_color": "#3B7548",
-    "description": "Estimate how many crates you need for harvest day.",
+    "description": "Look up recycling codes and local disposal guidance.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
+        {
+            "src": "recycling-icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
         {
             "src": "icons/Icon-192.png",
             "sizes": "192x192",
